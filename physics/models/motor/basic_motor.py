@@ -42,7 +42,7 @@ class BasicMotor(BaseMotor):
         """
 
         # Power = Energy / Time
-        motor_output_power = motor_output_energy * tick
+        motor_output_power = motor_output_energy / tick
         rads_rpm_conversion_factor = 30 / math.pi
 
         revolutions_per_minute = motor_angular_speed * rads_rpm_conversion_factor

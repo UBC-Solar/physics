@@ -37,19 +37,17 @@ required_speed_ms = np.zeros_like(wind_speeds)
 drag_force = aero_motor.calculate_drag(wind_speeds, wind_attack_angles, required_speed_ms)
 down_force = aero_motor.calculate_down(wind_speeds, wind_attack_angles, required_speed_ms)
 
-
-def test_calculate_energy_in_(basic_motor):
+@pytest.mark.parametrize("tick", [0.1, 1.0, 10.0])
+def test_calculate_energy_in_(basic_motor, tick):
     # Define deterministic inputs for the calculate_energy_in method
 
     required_speed_kmh = np.linspace(0.0, 40.0, num=10)  # even out so that acceleration force is not impacted
 
     gradients = np.zeros_like(required_speed_kmh)
-    winds = np.full_like(required_speed_kmh, 1)
-    tick = 1.0
 
     energies = basic_motor.calculate_energy_in(required_speed_kmh, gradients, drag_force, down_force, tick)
 
     expected = np.array([0, 945.28684212, 2027.43705448, 3281.1128736, 4092.09697594
                             , 4174.85805775, 3712.97377444, 3571.64065035, 5091.54144206, 5840.36657648])
 
-    assert np.allclose(energies, expected, atol=1e-3)
+    assert np.allclose(energies, expected * tick, atol=1e-3)
